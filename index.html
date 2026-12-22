@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taylor Swift • The Eras</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg1:#1a0f1f;--bg2:#0f0a14;--accent:#e8a0c8;--text:#f5eef8;--muted:#c9b3c6;--card:#ffffff12}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;color:var(--text);min-height:100vh;
+       background:radial-gradient(circle at 50% -10%,var(--bg1) 0%,var(--bg2) 75%) fixed;
+       transition:background 1s,color .6s}
+  header{text-align:center;padding:50px 20px 20px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,76px);letter-spacing:2px;color:var(--accent);transition:color .6s}
+  header p{color:var(--muted);margin-top:6px;font-style:italic}
+
+  /* Thanh chọn album */
+  .eras{display:flex;gap:12px;overflow-x:auto;padding:16px 20px;max-width:1200px;margin:auto;scrollbar-width:thin}
+  .era{flex:0 0 auto;padding:12px 18px;border-radius:14px;cursor:pointer;font-weight:600;border:2px solid transparent;
+       background:var(--c);color:var(--t);transition:transform .2s, box-shadow .2s;white-space:nowrap}
+  .era:hover{transform:translateY(-3px)}
+  .era.on{border-color:var(--text);box-shadow:0 0 20px var(--c);transform:scale(1.07)}
+
+  .wrap{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  @media(max-width:850px){.wrap{grid-template-columns:1fr}}
+  .player{position:sticky;top:20px;align-self:start}
+  .video{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 10px 50px #0009}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .msg{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:20px;background:var(--bg2)}
+  .msg.show{display:flex}
+  .now{margin-top:16px}
+  .now h2{font-family:'Playfair Display',serif;font-size:28px}
+  .now span{color:var(--muted)}
+  .ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  button,.btn{background:var(--accent);color:var(--bg2);border:none;padding:10px 18px;border-radius:30px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .6s,filter .2s}
+  button:hover,.btn:hover{filter:brightness(1.15)}
+
+  .album-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .album-head h3{font-family:'Playfair Display',serif;font-size:26px;font-style:italic;color:var(--accent)}
+  .album-head small{color:var(--muted)}
+  input{width:100%;padding:12px 16px;border-radius:30px;border:none;background:var(--card);color:var(--text);margin-bottom:12px;outline:none}
+  ul{list-style:none;max-height:65vh;overflow:auto}
+  li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer}
+  li:hover,li.active{background:var(--card)}
+  li.active b{color:var(--accent)}
+  li .n{width:24px;text-align:right;color:var(--muted);font-size:13px}
+  li b{flex:1;font-weight:600}
+  li .yt{font-size:11px;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);opacity:.7;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Taylor Swift</h1>
+  <p>Playlist for my Baby ❤️</p>
+</header>
+
+<nav class="eras" id="eras"></nav>
+
+<div class="wrap">
+  <section class="player">
+    <div class="video">
+      <div id="yt"></div>
+      <div class="msg" id="msg">
+        <p id="msgText">Bài này chưa có video nhúng</p>
+        <a class="btn" id="ytLink" target="_blank">▶ Nghe trên YouTube</a>
+      </div>
+    </div>
+    <div class="now"><h2 id="title">—</h2><span id="sub"></span></div>
+    <div class="ctrl">
+      <button onclick="prev()">⏮ Trước</button>
+      <button onclick="next()">Tiếp ⏭</button>
+      <button onclick="shuffle()">🔀 Ngẫu nhiên</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="album-head"><h3 id="albumName"></h3><small id="albumYear"></small></div>
+    <input id="q" placeholder="🔍 Tìm bài trong album..." oninput="renderList()">
+    <ul id="list"></ul>
+  </section>
+</div>
+<footer>Fan site làm tặng người thân 💖 • Video từ kênh YouTube chính thức</footer>
+
+<script>
+/* =========================================================
+   ALBUM: màu theme + tracklist đầy đủ.
+   Bài có YouTube ID sẽ phát ngay trên web.
+   Bài chưa có ID ("") -> hiện nút mở YouTube.
+   Thêm ID: mở YouTube, copy phần sau "watch?v=" dán vào.
+   ========================================================= */
+const ALBUMS = [
+ {name:"Taylor Swift", year:2006, c:"#7dd3c0", t:"#0c2a25", bg1:"#1f5c52", bg2:"#071512", accent:"#9ff0dc", muted:"#a8cfc6",
+  songs:[["Tim McGraw","GkD20ajVxnY"],["Picture to Burn",""],["Teardrops on My Guitar","xKCek6_dB0M"],["A Place in This World",""],["Cold as You",""],["The Outside",""],["Tied Together with a Smile",""],["Stay Beautiful",""],["Should've Said No",""],["Mary's Song (Oh My My My)",""],["Our Song","Jb2stN7kH28"]]},
+ {name:"Fearless", year:2008, c:"#f2c66d", t:"#3a2a05", bg1:"#7a5a1c", bg2:"#1a1206", accent:"#ffd98a", muted:"#e3cfa0",
+  songs:[["Fearless",""],["Fifteen","Pb-K2tXWK4w"],["Love Story","8xg3vE8Ie_E"],["Hey Stephen",""],["White Horse","D1Xr-JFLxik"],["You Belong With Me","VuNIsY6JdUw"],["Breathe",""],["Tell Me Why",""],["You're Not Sorry",""],["The Way I Loved You",""],["Forever & Always",""],["The Best Day",""],["Change",""]]},
+ {name:"Speak Now", year:2010, c:"#b57edc", t:"#25103a", bg1:"#5b2d7d", bg2:"#130a1c", accent:"#d6a8ff", muted:"#c7b0dc",
+  songs:[["Mine","XPBwXKgDTdE"],["Sparks Fly",""],["Back to December","QUwxKWT6m7U"],["Speak Now",""],["Dear John",""],["Mean","jYa1eI1hpDE"],["The Story of Us",""],["Never Grow Up",""],["Enchanted",""],["Better Than Revenge",""],["Innocent",""],["Haunted",""],["Last Kiss",""],["Long Live",""]]},
+ {name:"Red", year:2012, c:"#c8323c", t:"#fff1e6", bg1:"#7a1218", bg2:"#1a0507", accent:"#ff6b6b", muted:"#e6b3a8",
+  songs:[["State of Grace",""],["Red","Zlot0i3Zykw"],["Treacherous",""],["I Knew You Were Trouble","vNoKguSdy4Y"],["All Too Well",""],["22","AgFeZr5ptV8"],["I Almost Do",""],["We Are Never Ever Getting Back Together","WA4iX5D9Z64"],["Stay Stay Stay",""],["The Last Time",""],["Holy Ground",""],["Sad Beautiful Tragic",""],["The Lucky One",""],["Everything Has Changed","w1oM3kQpXRo"],["Starlight",""],["Begin Again",""]]},
+ {name:"1989", year:2014, c:"#7fc8f8", t:"#082a40", bg1:"#2a6a94", bg2:"#06131c", accent:"#a8ddff", muted:"#b8d6ea",
+  songs:[["Welcome to New York",""],["Blank Space","e-ORhEE9VVg"],["Style","-CmadmM5cOk"],["Out of the Woods","JLf9q36UsBk"],["All You Had to Do Was Stay",""],["Shake It Off","nfWlot6h_JM"],["I Wish You Would",""],["Bad Blood","QcIy9NiNbmo"],["Wildest Dreams","IdneKLhsWOQ"],["How You Get the Girl",""],["This Love",""],["I Know Places",""],["Clean",""]]},
+ {name:"reputation", year:2017, c:"#2b2b2b", t:"#e8e8e8", bg1:"#3a3a3a", bg2:"#050505", accent:"#d4d4d4", muted:"#9a9a9a",
+  songs:[["...Ready for It?","wIft-t-MQuE"],["End Game","dfnCAmr569k"],["I Did Something Bad",""],["Don't Blame Me",""],["Delicate","tCXGJQYZ9JA"],["Look What You Made Me Do","3tmd-ClpJxA"],["So It Goes...",""],["Gorgeous",""],["Getaway Car",""],["King of My Heart",""],["Dancing with Our Hands Tied",""],["Dress",""],["This Is Why We Can't Have Nice Things",""],["Call It What You Want",""],["New Year's Day",""]]},
+ {name:"Lover", year:2019, c:"#f7a8d0", t:"#4a1030", bg1:"#b5577f", bg2:"#2a0f1e", accent:"#ffc4e1", muted:"#f0c8dc",
+  songs:[["I Forgot That You Existed",""],["Cruel Summer","ic8j13piAhQ"],["Lover","-BjZmE2gtdo"],["The Man","AqAJLh9wuZ0"],["The Archer",""],["I Think He Knows",""],["Miss Americana & The Heartbreak Prince",""],["Paper Rings",""],["Cornelia Street",""],["Death by a Thousand Cuts",""],["London Boy",""],["Soon You'll Get Better",""],["False God",""],["You Need to Calm Down","Dkk9gvTmCXY"],["Afterglow",""],["ME!","FuXNumBwDOM"],["It's Nice to Have a Friend",""],["Daylight",""]]},
+ {name:"folklore", year:2020, c:"#c9c2b6", t:"#2a2722", bg1:"#5e5a52", bg2:"#14130f", accent:"#e8e2d6", muted:"#b5aea2",
+  songs:[["the 1",""],["cardigan","K-a8s8OLBSE"],["the last great american dynasty",""],["exile","osdoLjUNFnA"],["my tears ricochet",""],["mirrorball",""],["seven",""],["august",""],["this is me trying",""],["illicit affairs",""],["invisible string",""],["mad woman",""],["epiphany",""],["betty",""],["peace",""],["hoax",""]]},
+ {name:"evermore", year:2020, c:"#c47a3d", t:"#2a1608", bg1:"#6b3f1d", bg2:"#160c05", accent:"#f0a868", muted:"#d6b394",
+  songs:[["willow","RsEZmictANA"],["champagne problems",""],["gold rush",""],["'tis the damn season",""],["tolerate it",""],["no body, no crime",""],["happiness",""],["dorothea",""],["coney island",""],["ivy",""],["cowboy like me",""],["long story short",""],["marjorie",""],["closure",""],["evermore",""]]},
+ {name:"Midnights", year:2022, c:"#3b4a9e", t:"#e6e9ff", bg1:"#26306e", bg2:"#070918", accent:"#a9b6ff", muted:"#a3abd6",
+  songs:[["Lavender Haze","h8DLofLM7No"],["Maroon",""],["Anti-Hero","b1kbLwvqugk"],["Snow on the Beach",""],["You're On Your Own, Kid",""],["Midnight Rain",""],["Question...?",""],["Vigilante Shit",""],["Bejeweled","b7QlX3yR2xs"],["Labyrinth",""],["Karma","XzOvgu3GPwY"],["Sweet Nothing",""],["Mastermind",""]]},
+ {name:"The Tortured Poets Department", year:2024, c:"#e8e0d0", t:"#2a2620", bg1:"#6e675c", bg2:"#12110e", accent:"#f5efe3", muted:"#c2bab0",
+  songs:[["Fortnight","q3zqJs7JUCQ"],["The Tortured Poets Department",""],["My Boy Only Breaks His Favorite Toys",""],["Down Bad",""],["So Long, London",""],["But Daddy I Love Him",""],["Fresh Out the Slammer",""],["Florida!!!",""],["Guilty as Sin?",""],["Who's Afraid of Little Old Me?",""],["I Can Fix Him (No Really I Can)",""],["loml",""],["I Can Do It With a Broken Heart",""],["The Smallest Man Who Ever Lived",""],["The Alchemy",""],["Clara Bow",""]]},
+ {name:"The Life of a Showgirl", year:2025, c:"#f08a3c", t:"#2a1204", bg1:"#a8501a", bg2:"#1a0b04", accent:"#7fe0c8", muted:"#f0c8a8",
+  songs:[["The Fate of Ophelia",""],["Elizabeth Taylor",""],["Opalite",""],["Father Figure",""],["Eldest Daughter",""],["Ruin the Friendship",""],["Actually Romantic",""],["Wi$h Li$t",""],["Wood",""],["CANCELLED!",""],["Honey",""],["The Life of a Showgirl",""]]},
+];
+
+let A = 0, cur = 0, player, ready = false;
+const $ = id => document.getElementById(id);
+
+// Tạo nút album
+ALBUMS.forEach((al,i)=>{
+  const d=document.createElement("div");d.className="era";d.textContent=al.name;
+  d.style.setProperty("--c",al.c);d.style.setProperty("--t",al.t);
+  d.onclick=()=>selectAlbum(i,true);$("eras").appendChild(d);
+});
+
+function applyTheme(al){
+  const r=document.documentElement.style;
+  r.setProperty("--bg1",al.bg1);r.setProperty("--bg2",al.bg2);
+  r.setProperty("--accent",al.accent);r.setProperty("--muted",al.muted);
+}
+function selectAlbum(i,autoplay){
+  A=i;const al=ALBUMS[i];applyTheme(al);
+  [...$("eras").children].forEach((e,k)=>e.classList.toggle("on",k===i));
+  $("albumName").textContent=al.name;$("albumYear").textContent=al.year+" • "+al.songs.length+" bài";
+  $("q").value="";
+  const first=al.songs.findIndex(s=>s[1]);
+  play(first>=0?first:0,autoplay);
+}
+function renderList(){
+  const q=$("q").value.toLowerCase(),ul=$("list");ul.innerHTML="";
+  ALBUMS[A].songs.forEach(([t,id],i)=>{
+    if(!t.toLowerCase().includes(q))return;
+    const li=document.createElement("li");if(i===cur)li.className="active";
+    li.innerHTML=`<span class="n">${i+1}</span><b>${t}</b>${id?"":'<span class="yt">YouTube ↗</span>'}`;
+    li.onclick=()=>play(i,true);ul.appendChild(li);
+  });
+}
+function showMsg(text,song){
+  $("msgText").textContent=text;
+  $("ytLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent("Taylor Swift "+song);
+  $("msg").classList.add("show");
+}
+function play(i,autoplay){
+  cur=i;const [t,id]=ALBUMS[A].songs[i];
+  $("title").textContent=t;$("sub").textContent=ALBUMS[A].name+" • Track "+(i+1);
+  $("msg").classList.remove("show");
+  if(!id){player&&ready&&player.stopVideo();showMsg("Bài này chưa có video nhúng 💫",t);}
+  else if(ready){autoplay?player.loadVideoById(id):player.cueVideoById(id);}
+  renderList();
+}
+const songs=()=>ALBUMS[A].songs;
+function next(){play((cur+1)%songs().length,true)}
+function prev(){play((cur-1+songs().length)%songs().length,true)}
+function shuffle(){play(Math.floor(Math.random()*songs().length),true)}
+
+// YouTube IFrame API
+const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player("yt",{playerVars:{rel:0},events:{
+    onReady:()=>{ready=true;play(cur,false)},
+    onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){ // tự chuyển tới bài có video tiếp theo
+      let n=cur;do{n=(n+1)%songs().length}while(!songs()[n][1]&&n!==cur);play(n,true)}},
+    onError:()=>showMsg("Video này không phát được trên web 😢",songs()[cur][0])
+  }});
+}
+selectAlbum(0,false);
+</script>
+</body>
+</html>
