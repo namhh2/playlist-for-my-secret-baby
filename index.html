@@ -3,76 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taylor Swift • The Eras</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>🎄 Playlist for my Secret Baby 🎄</title>
+<style>.addr{position:absolute;left:14px;top:12px;z-index:5;text-align:left;font-family:Inter,sans-serif;
+  color:#fff6e6;font-size:13px;font-weight:600;line-height:1.45;text-shadow:0 1px 3px #0006;transition:opacity .3s;pointer-events:none}
+.addr small{font-size:12px;font-weight:400;opacity:.85;margin-right:4px}
+.envelope.open .addr{opacity:0}
+.envelope .seal{top:106px!important}</style>
+<style>.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(26px,5vw,46px)!important;color:var(--accent)!important;transition:color .6s}
+.lyric{color:var(--muted);font-style:italic;font-size:clamp(14px,2vw,18px);margin-top:10px!important;letter-spacing:.5px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg1:#1a0f1f;--bg2:#0f0a14;--accent:#e8a0c8;--text:#f5eef8;--muted:#c9b3c6;--card:#ffffff12}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,sans-serif;color:var(--text);min-height:100vh;
-       background:radial-gradient(circle at 50% -10%,var(--bg1) 0%,var(--bg2) 75%) fixed;
-       transition:background 1s,color .6s}
-  header{text-align:center;padding:50px 20px 20px}
-  h1{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,76px);letter-spacing:2px;color:var(--accent);transition:color .6s}
-  header p{color:var(--muted);margin-top:6px;font-style:italic}
+       background:radial-gradient(circle at 50% -10%,var(--bg1) 0%,var(--bg2) 75%) fixed;transition:background 1s}
+  header{text-align:center;padding:40px 20px 10px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,72px);letter-spacing:2px;color:var(--accent);transition:color .6s}
+  header p{color:var(--muted);margin-top:6px;font-style:italic;font-size:18px}
 
-  /* Thanh chọn album */
-  .eras{display:flex;gap:12px;overflow-x:auto;padding:16px 20px;max-width:1200px;margin:auto;scrollbar-width:thin}
+  /* ===== Thanh cuộn đẹp (cả trang + danh sách bài) ===== */
+  *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparent}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 45%,transparent);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent);background-clip:padding-box}
+  ::-webkit-scrollbar-button{display:none;height:0;width:0}
+  ::-webkit-scrollbar-corner{background:transparent}
+  html{scroll-behavior:smooth;background:var(--bg2)}
+  ul{padding-right:4px;scroll-behavior:smooth}
+
+  .eras-wrap{position:relative;max-width:1240px;margin:auto;z-index:2}
+  .eras{display:flex;gap:12px;overflow-x:auto;padding:16px 44px;scroll-behavior:smooth;scrollbar-width:none;
+        -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 50px,#000 calc(100% - 50px),transparent 100%);
+                mask-image:linear-gradient(90deg,transparent 0,#000 50px,#000 calc(100% - 50px),transparent 100%)}
+  .eras::-webkit-scrollbar{display:none}
+  .arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #ffffff30;
+       background:var(--card);backdrop-filter:blur(10px);color:var(--accent);font-size:20px;cursor:pointer;z-index:3;transition:opacity .3s,background .3s}
+  .arr:hover{background:#ffffff25}
+  .arr.l{left:0}.arr.r{right:0}
+  .arr.hide{opacity:0;pointer-events:none}
+  @media(hover:none){.arr{display:none}.eras{padding:16px 24px}}
   .era{flex:0 0 auto;padding:12px 18px;border-radius:14px;cursor:pointer;font-weight:600;border:2px solid transparent;
-       background:var(--c);color:var(--t);transition:transform .2s, box-shadow .2s;white-space:nowrap}
+       background:var(--c);color:var(--t);transition:transform .2s,box-shadow .2s;white-space:nowrap}
   .era:hover{transform:translateY(-3px)}
   .era.on{border-color:var(--text);box-shadow:0 0 20px var(--c);transform:scale(1.07)}
 
-  .wrap{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .wrap{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-columns:300px 1fr 1fr;gap:30px;position:relative;z-index:2}
+  @media(max-width:1150px){.wrap{grid-template-columns:1fr 1fr}.letter{grid-column:1/-1}}
   @media(max-width:850px){.wrap{grid-template-columns:1fr}}
-  .player{position:sticky;top:20px;align-self:start}
-  .video{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 10px 50px #0009}
-  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .msg{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:20px;background:var(--bg2)}
-  .msg.show{display:flex}
-  .now{margin-top:16px}
-  .now h2{font-family:'Playfair Display',serif;font-size:28px}
-  .now span{color:var(--muted)}
-  .ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  button,.btn{background:var(--accent);color:var(--bg2);border:none;padding:10px 18px;border-radius:30px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .6s,filter .2s}
-  button:hover,.btn:hover{filter:brightness(1.15)}
+  header,.eras,footer{position:relative;z-index:2}
 
+  /* ===== Tuyết ===== */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+  /* ===== Lá thư ===== */
+  .letter{align-self:start;position:sticky;top:20px}
+  .envelope{position:relative;height:200px;width:300px;margin:20px auto 0;cursor:pointer;perspective:800px}
+  .env-body{position:absolute;inset:0;background:linear-gradient(160deg,#c8323c,#8e1b24);border-radius:10px;box-shadow:0 15px 40px #0008;z-index:3;overflow:hidden}
+  .env-body::before,.env-body::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:110px solid #a5222c}
+  .env-body::before{left:0;border-right:150px solid transparent}
+  .env-body::after{right:0;border-left:150px solid transparent}
+  .flap{position:absolute;top:0;left:0;right:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;
+        border-top:110px solid #b52a34;transform-origin:top;transition:transform .6s;z-index:4}
+  .seal{position:absolute;left:50%;top:92px;transform:translate(-50%,-50%);font-size:34px;z-index:5;transition:opacity .3s;filter:drop-shadow(0 3px 5px #0006)}
+  .paper{position:absolute;left:14px;right:14px;top:10px;height:180px;background:#fffaf0;border-radius:6px;z-index:2;
+         transition:transform .7s .3s, height .7s .3s;padding:22px;color:#4a2a2a;overflow:auto;box-shadow:0 5px 20px #0005}
+  .paper h4{font-family:'Playfair Display',serif;font-style:italic;color:#c8323c;font-size:22px;margin-bottom:12px}
+  .paper p{font-family:'Playfair Display',serif;font-size:17px;line-height:1.7;white-space:pre-wrap}
+  .paper .sign{text-align:right;margin-top:16px;color:#c8323c}
+  .envelope.open .flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .seal{opacity:0}
+  .envelope.open .paper{transform:translateY(-170px);height:360px;z-index:6}
+  .envelope.open{margin-top:190px}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;font-style:italic}
+  .letter-title{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:var(--accent);text-align:center}
+
+  /* ===== Trình phát ===== */
+  .player{position:sticky;top:20px;align-self:start;background:var(--card);border-radius:24px;padding:30px;
+          backdrop-filter:blur(20px);box-shadow:0 20px 60px #0007;text-align:center}
+  .vinyl-box{position:relative;width:min(320px,75vw);aspect-ratio:1;margin:0 auto 24px}
+  .vinyl{width:100%;height:100%;border-radius:50%;position:relative;
+         background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);
+         box-shadow:0 0 0 6px #0005,0 15px 50px #000a,0 0 60px var(--accent);
+         animation:spin 6s linear infinite;animation-play-state:paused;transition:box-shadow 1s}
+  .vinyl.playing{animation-play-state:running}
+  .vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;
+         background:conic-gradient(from 30deg,transparent 0 10%,#ffffff14 15%,transparent 25% 60%,#ffffff10 65%,transparent 75%)}
+  .label{position:absolute;inset:30%;border-radius:50%;overflow:hidden;
+         background:linear-gradient(135deg,var(--accent),var(--bg1));display:flex;align-items:center;justify-content:center;
+         font-family:'Playfair Display',serif;font-size:13px;color:var(--bg2);text-align:center;padding:8px}
+  .label img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+  .label::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bg2);z-index:2}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .info h2{font-family:'Playfair Display',serif;font-size:26px;min-height:34px}
+  .info span{color:var(--muted);font-size:14px}
+
+  .progress{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:12px;color:var(--muted)}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:5px;cursor:pointer;
+       background:linear-gradient(to right,var(--accent) var(--p,0%),#ffffff30 var(--p,0%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--accent)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:#fff}
+
+  .ctrl{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0}
+  .ic{background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;opacity:.85;transition:transform .15s,opacity .15s}
+  .ic:hover{opacity:1;transform:scale(1.15)}
+  .ic.on{color:var(--accent)}
+  .play{width:64px;height:64px;border-radius:50%;border:none;background:var(--accent);color:var(--bg2);font-size:26px;cursor:pointer;
+        box-shadow:0 8px 25px #0006;transition:transform .15s,background .6s}
+  .play:hover{transform:scale(1.08)}
+  .vol{display:flex;align-items:center;gap:10px;max-width:220px;margin:14px auto 0;color:var(--muted)}
+  .notice{display:none;margin-top:14px;font-size:14px;color:var(--muted)}
+  .notice a{color:var(--accent)}
+  .notice.show{display:block}
+
+  /* ===== Danh sách ===== */
   .album-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
   .album-head h3{font-family:'Playfair Display',serif;font-size:26px;font-style:italic;color:var(--accent)}
   .album-head small{color:var(--muted)}
-  input{width:100%;padding:12px 16px;border-radius:30px;border:none;background:var(--card);color:var(--text);margin-bottom:12px;outline:none}
-  ul{list-style:none;max-height:65vh;overflow:auto}
-  li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer}
+  #q{width:100%;padding:12px 16px;border-radius:30px;border:none;background:var(--card);color:var(--text);margin-bottom:12px;outline:none}
+  ul{list-style:none;max-height:68vh;overflow:auto}
+  li{display:flex;gap:12px;align-items:center;padding:11px;border-radius:10px;cursor:pointer}
   li:hover,li.active{background:var(--card)}
   li.active b{color:var(--accent)}
+  li.off{opacity:.45}
   li .n{width:24px;text-align:right;color:var(--muted);font-size:13px}
   li b{flex:1;font-weight:600}
-  li .yt{font-size:11px;color:var(--muted)}
+  .eq{display:none;gap:2px;align-items:flex-end;height:14px}
+  li.active .eq.go{display:flex}
+  .eq i{width:3px;background:var(--accent);animation:eq .8s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:14px}}
+
+  #yt{position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none}
   footer{text-align:center;color:var(--muted);opacity:.7;font-size:12px;padding:30px}
+
+  /* ===== Mini player (điện thoại) ===== */
+  .mini{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:none;
+        align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--bg1);
+        box-shadow:0 10px 30px #000a;border:1px solid #ffffff20;backdrop-filter:blur(20px)}
+  .mini.show{display:flex}
+  .mini img,.mini .ph{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--accent);flex:0 0 auto;animation:spin 6s linear infinite;animation-play-state:paused}
+  .mini.playing img{animation-play-state:running}
+  .mini .t{flex:1;min-width:0}
+  .mini .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini .t small{color:var(--muted);font-size:12px}
+  .mini button{background:none;border:none;color:var(--text);font-size:22px;padding:6px;cursor:pointer}
+  .mini .mp{background:var(--accent);color:var(--bg2);width:42px;height:42px;border-radius:50%;font-size:16px}
+  .mini .bar{position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:#ffffff25;border-radius:2px;overflow:hidden}
+  .mini .bar i{display:block;height:100%;width:0;background:var(--accent)}
+
+  /* ===== Dây ảnh Polaroid dưới dây đèn Noel ===== */
+  .gifts{position:relative;z-index:2;max-width:1200px;margin:28px auto 12px;padding:10px 20px 26px}
+  .gifts-head{text-align:center;margin-bottom:10px}
+  .gifts-head h2{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(26px,4vw,38px);color:var(--accent);transition:color .6s}
+  .gifts-head p{color:var(--muted);margin-top:6px;font-size:15px}
+
+  /* Dây đèn vàng lấp lánh */
+  .fairy{position:relative;height:46px;margin:10px auto 14px;overflow:visible}
+  .fairy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .bulbs{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:0 16px;height:100%}
+  .bulb{position:relative;width:10px;height:14px;border-radius:50% 50% 55% 55%;background:#fff3c4;
+        margin-top:var(--drop,12px);box-shadow:0 0 10px 3px #ffd369cc,0 0 24px 6px #ffb70366;
+        animation:twinkle var(--dur,2.4s) ease-in-out infinite alternate;animation-delay:var(--del,0s)}
+  .bulb::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:6px;height:5px;border-radius:2px 2px 0 0;background:#4a3b2c}
+  @keyframes twinkle{0%{opacity:.45;transform:scale(.88);box-shadow:0 0 6px 1px #ffd36988}
+                     100%{opacity:1;transform:scale(1.08);box-shadow:0 0 14px 4px #ffe08acc,0 0 28px 8px #ffb70388}}
+
+  /* 7 ảnh Polaroid treo nghiêng */
+  .polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 24px;padding:12px 6px 10px}
+  .polaroid{position:relative;width:215px;background:#fdfaf2;padding:11px 11px 22px;border-radius:4px;cursor:pointer;
+            box-shadow:0 14px 32px #0007,0 2px 6px #0004;
+            transform:rotate(var(--rot,0deg)) translateY(var(--dy,0px));
+            transition:transform .32s cubic-bezier(.2,1.15,.4,1),box-shadow .32s,z-index 0s}
+  .polaroid:hover{transform:rotate(0deg) translateY(-10px) scale(1.06);
+                  box-shadow:0 22px 45px #0009,0 0 28px color-mix(in srgb,var(--accent) 45%,transparent);z-index:6}
+  .polaroid .pin{position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(calc(var(--rot,0deg) * -0.4));
+                 width:13px;height:26px;border-radius:3px;z-index:2;
+                 background:linear-gradient(90deg,#a67641,#ddb077 50%,#8f6130);box-shadow:0 3px 6px #0006}
+  .polaroid .pin::after{content:"";position:absolute;left:2px;right:2px;top:11px;height:2px;background:#5e3d1a;opacity:.6}
+  .polaroid-img{aspect-ratio:1;overflow:hidden;border-radius:2px;background:#f5f0e4;box-shadow:inset 0 0 0 1px #0000000d}
+  .polaroid-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .polaroid:hover .polaroid-img img{transform:scale(1.04)}
+  .polaroid-cap{margin-top:12px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;
+                font-size:15px;color:#3d2b1f;line-height:1.3;min-height:20px}
+  .polaroid-tap{display:block;margin-top:4px;text-align:center;font-size:11px;color:#8c7360;letter-spacing:.3px}
+
+  /* Popup phóng to Polaroid */
+  .gmodal{position:fixed;inset:0;z-index:100;background:#000000b5;backdrop-filter:blur(10px);
+          display:none;align-items:center;justify-content:center;padding:18px}
+  .gmodal.show{display:flex;animation:fadeIn .22s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.88) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+  .gmodal-wrap{position:relative;max-width:440px;width:100%;animation:popIn .3s cubic-bezier(.2,1.15,.4,1)}
+  .gmodal-card{background:#fdfaf2;color:#3d2b1f;border-radius:6px;padding:16px 16px 26px;
+               box-shadow:0 28px 70px #000c,0 0 40px color-mix(in srgb,var(--accent) 25%,transparent);text-align:center}
+  .gmodal-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;background:#f5f0e4;display:block;margin-bottom:16px}
+  .gmodal-card h4{font-family:'Playfair Display',serif;font-style:italic;font-size:23px;color:#8e2a35;margin-bottom:8px}
+  .gmodal-card p{font-size:15px;color:#4a3525;line-height:1.65;padding:0 6px}
+  .gmodal-count{margin-top:14px;font-size:12px;color:#99806c}
+  .gmodal-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:2px solid #fdfaf2;
+                background:var(--bg1);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 6px 18px #0008;z-index:2}
+  .gmodal-close:hover{background:var(--accent);color:var(--bg2)}
+  .gmodal-nav{position:absolute;top:44%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+              border:1px solid #ffffff35;background:#00000075;color:#fff;font-size:24px;cursor:pointer;backdrop-filter:blur(6px)}
+  .gmodal-nav:hover{background:var(--accent);color:var(--bg2)}
+  .gmodal-nav.prev{left:-56px}.gmodal-nav.next{right:-56px}
+
+  /* ===== Responsive ===== */
+  *{-webkit-tap-highlight-color:transparent}
+  @media(max-width:850px){
+    header{padding:28px 16px 4px}
+    header p{font-size:15px}
+    .eras{padding:12px 14px;gap:8px;scroll-snap-type:x mandatory}
+    .era{padding:9px 14px;font-size:14px;scroll-snap-align:start}
+    .era.on{transform:scale(1.04)}
+    .wrap{padding:12px 14px 20px;gap:22px}
+    .player,.letter{position:static}
+    .player{padding:22px 18px;border-radius:20px}
+    .vinyl-box{width:min(250px,65vw);margin-bottom:18px}
+    .info h2{font-size:22px}
+    .ctrl{gap:16px}
+    .play{width:58px;height:58px}
+    .ic{font-size:22px;padding:6px}
+    ul{max-height:none}
+    li{padding:13px 10px}
+    .album-head h3{font-size:22px}
+    .envelope.open{margin-top:170px}
+    #q{font-size:16px} /* tránh iPhone tự zoom */
+    .gifts{padding:10px 12px 10px;margin-top:14px}
+    .polaroids{gap:26px 14px}
+    .polaroid{width:calc(50% - 10px);max-width:200px;padding:8px 8px 18px}
+    .polaroid-cap{font-size:13px;margin-top:9px}
+    .gmodal-wrap{max-width:360px}
+    .gmodal-nav.prev{left:8px}.gmodal-nav.next{right:8px}
+    .gmodal-close{top:-12px;right:-6px}
+    footer{padding-bottom:100px}
+  }
+  @media(max-width:360px){
+    .envelope{zoom:.85}
+    .ctrl{gap:10px}
+  }
+  @media(hover:none){.era:hover,.ic:hover,.play:hover,.polaroid:hover{transform:rotate(var(--rot,0deg)) translateY(var(--dy,0px))}}
 </style>
 </head>
 <body>
+<div id="yt"></div>
+<canvas id="snow"></canvas>
+
 <header>
-  <h1>Taylor Swift</h1>
-  <p>Playlist for my Baby ❤️</p>
+  <p class="tagline">🎄 Playlist for my Secret Baby 🎄</p>
+  <p class="lyric">“This night is sparkling, don't you let it go” ✨</p>
 </header>
 
-<nav class="eras" id="eras"></nav>
+<div class="eras-wrap">
+  <button class="arr l hide" id="arrL" onclick="$('eras').scrollBy({left:-300})">‹</button>
+  <nav class="eras" id="eras"></nav>
+  <button class="arr r" id="arrR" onclick="$('eras').scrollBy({left:300})">›</button>
+</div>
 
 <div class="wrap">
-  <section class="player">
-    <div class="video">
-      <div id="yt"></div>
-      <div class="msg" id="msg">
-        <p id="msgText">Bài này chưa có video nhúng</p>
-        <a class="btn" id="ytLink" target="_blank">▶ Nghe trên YouTube</a>
+  <section class="letter">
+    <div class="letter-title">💌 A Letter for You</div>
+    <div class="envelope" id="envelope" onclick="this.classList.toggle('open')">
+      <div class="paper">
+        <h4>Merry Christmas 🎄</h4>
+        <!-- ✏️ Sửa nội dung thư ở đây -->
+        <p>123456</p>
+        <div class="sign">— Love you 🎄</div>
+      </div>
+      <div class="env-body"></div>
+      <div class="flap"></div>
+      <div class="seal">🎄</div>
+      <div class="addr">
+        <div><small>from</small> Secret Santa</div>
+        <div><small>to</small> Baby Nguyễn Hà</div>
       </div>
     </div>
-    <div class="now"><h2 id="title">—</h2><span id="sub"></span></div>
-    <div class="ctrl">
-      <button onclick="prev()">⏮ Trước</button>
-      <button onclick="next()">Tiếp ⏭</button>
-      <button onclick="shuffle()">🔀 Ngẫu nhiên</button>
+    <div class="hint">Bấm vào phong thư để mở ✨</div>
+  </section>
+
+  <section class="player">
+    <div class="vinyl-box">
+      <div class="vinyl" id="vinyl"><div class="label" id="label"></div></div>
     </div>
+    <div class="info"><h2 id="title">—</h2><span id="sub"></span></div>
+
+    <div class="progress">
+      <span id="curT">0:00</span>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+      <span id="durT">0:00</span>
+    </div>
+
+    <div class="ctrl">
+      <button class="ic" id="shuf" title="Ngẫu nhiên" onclick="toggleShuffle()">🔀</button>
+      <button class="ic" title="Bài trước" onclick="prev()">⏮</button>
+      <button class="play" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="ic" title="Bài tiếp" onclick="next()">⏭</button>
+      <button class="ic" id="rep" title="Lặp lại bài" onclick="toggleRepeat()">🔁</button>
+    </div>
+
+    <div class="vol"><span id="volIc" onclick="toggleMute()" style="cursor:pointer">🔊</span>
+      <input type="range" id="vol" min="0" max="100" value="80"></div>
+
+    <div class="notice" id="notice" style="display:none !important">Bài này chưa có trên web 💫 <a id="ytLink" target="_blank">Nghe trên YouTube ↗</a></div>
   </section>
 
   <section>
@@ -81,13 +315,52 @@
     <ul id="list"></ul>
   </section>
 </div>
-<footer>Fan site làm tặng người thân 💖 • Video từ kênh YouTube chính thức</footer>
+
+<section class="gifts" id="gifts">
+  <div class="gifts-head">
+    <h2>📸 Vài Món Quà Nhỏ Xinh Cho Baby Nguyễn Hà</h2>
+    <p>Baby click vào từng tấm để đọc lời nhắn nhoo ✨</p>
+  </div>
+
+  <div class="fairy" aria-hidden="true">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+      <path d="M0,10 Q150,36 300,14 T600,14 T900,14 T1200,10" fill="none" stroke="rgba(255,228,170,.35)" stroke-width="2"/>
+    </svg>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+
+  <div class="polaroids" id="polaroids"></div>
+</section>
+
+<div class="gmodal" id="gmodal" onclick="if(event.target===this)closeGiftModal()">
+  <div class="gmodal-wrap">
+    <button class="gmodal-close" onclick="closeGiftModal()" aria-label="Đóng">✕</button>
+    <button class="gmodal-nav prev" onclick="stepGift(-1)" aria-label="Món trước">‹</button>
+    <div class="gmodal-card">
+      <img id="gmImg" src="" alt="">
+      <h4 id="gmTitle"></h4>
+      <p id="gmNote"></p>
+      <div class="gmodal-count" id="gmCount"></div>
+    </div>
+    <button class="gmodal-nav next" onclick="stepGift(1)" aria-label="Món tiếp">›</button>
+  </div>
+</div>
+
+<div class="mini" id="mini">
+  <span id="miniArt" class="ph"></span>
+  <div class="t" onclick="document.querySelector('.player').scrollIntoView({behavior:'smooth'})"><b id="miniT">—</b><small id="miniS"></small></div>
+  <button onclick="prev()">⏮</button>
+  <button class="mp" id="miniPlay" onclick="togglePlay()">▶</button>
+  <button onclick="next()">⏭</button>
+  <div class="bar"><i id="miniBar"></i></div>
+</div>
+<footer>Made by Secret Santa for my Secret Baby 🎄</footer>
 
 <script>
 /* =========================================================
    ALBUM: màu theme + tracklist đầy đủ.
    Bài có YouTube ID sẽ phát ngay trên web.
-   Bài chưa có ID ("") -> hiện nút mở YouTube.
+   Bài chưa có ID ("") -> mờ đi, hiện link mở YouTube.
    Thêm ID: mở YouTube, copy phần sau "watch?v=" dán vào.
    ========================================================= */
 const ALBUMS = [
@@ -117,67 +390,252 @@ const ALBUMS = [
   songs:[["The Fate of Ophelia",""],["Elizabeth Taylor",""],["Opalite",""],["Father Figure",""],["Eldest Daughter",""],["Ruin the Friendship",""],["Actually Romantic",""],["Wi$h Li$t",""],["Wood",""],["CANCELLED!",""],["Honey",""],["The Life of a Showgirl",""]]},
 ];
 
-let A = 0, cur = 0, player, ready = false;
-const $ = id => document.getElementById(id);
+let A=0, cur=0, player, ready=false, playing=false, shuffle=false, repeat=false, seeking=false;
+const $=id=>document.getElementById(id);
+const songs=()=>ALBUMS[A].songs;
+const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 
-// Tạo nút album
+// Nút album
 ALBUMS.forEach((al,i)=>{
   const d=document.createElement("div");d.className="era";d.textContent=al.name;
   d.style.setProperty("--c",al.c);d.style.setProperty("--t",al.t);
-  d.onclick=()=>selectAlbum(i,true);$("eras").appendChild(d);
+  d.onclick=()=>selectAlbum(i,playing);$("eras").appendChild(d);
 });
 
 function applyTheme(al){
   const r=document.documentElement.style;
-  r.setProperty("--bg1",al.bg1);r.setProperty("--bg2",al.bg2);
-  r.setProperty("--accent",al.accent);r.setProperty("--muted",al.muted);
+  ["bg1","bg2","accent","muted"].forEach(k=>r.setProperty("--"+k,al[k]));
 }
 function selectAlbum(i,autoplay){
   A=i;const al=ALBUMS[i];applyTheme(al);
   [...$("eras").children].forEach((e,k)=>e.classList.toggle("on",k===i));
-  $("albumName").textContent=al.name;$("albumYear").textContent=al.year+" • "+al.songs.length+" bài";
+  $("albumName").textContent=al.name;
+  $("albumYear").textContent=al.year+" • "+al.songs.filter(s=>s[1]).length+"/"+al.songs.length+" bài";
   $("q").value="";
   const first=al.songs.findIndex(s=>s[1]);
-  play(first>=0?first:0,autoplay);
+  load(first>=0?first:0,autoplay);
 }
 function renderList(){
   const q=$("q").value.toLowerCase(),ul=$("list");ul.innerHTML="";
-  ALBUMS[A].songs.forEach(([t,id],i)=>{
+  songs().forEach(([t,id],i)=>{
     if(!t.toLowerCase().includes(q))return;
-    const li=document.createElement("li");if(i===cur)li.className="active";
-    li.innerHTML=`<span class="n">${i+1}</span><b>${t}</b>${id?"":'<span class="yt">YouTube ↗</span>'}`;
-    li.onclick=()=>play(i,true);ul.appendChild(li);
+    const li=document.createElement("li");
+    li.className=(i===cur?"active ":"")+(id?"":"off");
+    li.innerHTML=`<span class="n">${i+1}</span><b>${t}</b><span class="eq ${playing?"go":""}"><i></i><i></i><i></i></span>`;
+    li.onclick=()=>load(i,true);ul.appendChild(li);
   });
 }
-function showMsg(text,song){
-  $("msgText").textContent=text;
-  $("ytLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent("Taylor Swift "+song);
-  $("msg").classList.add("show");
-}
-function play(i,autoplay){
-  cur=i;const [t,id]=ALBUMS[A].songs[i];
-  $("title").textContent=t;$("sub").textContent=ALBUMS[A].name+" • Track "+(i+1);
-  $("msg").classList.remove("show");
-  if(!id){player&&ready&&player.stopVideo();showMsg("Bài này chưa có video nhúng 💫",t);}
-  else if(ready){autoplay?player.loadVideoById(id):player.cueVideoById(id);}
+function load(i,autoplay){
+  cur=i;const [t,id]=songs()[i];
+  $("title").textContent=t;
+  $("sub").textContent=ALBUMS[A].name+" • Track "+(i+1);
+  $("label").innerHTML=id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">`:ALBUMS[A].name;
+  $("notice").classList.toggle("show",!id);
+  $("ytLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent("Taylor Swift "+t);
+  setProgress(0,0);
+  if(ready){
+    if(!id){player.stopVideo();setPlaying(false);}
+    else autoplay?player.loadVideoById(id):player.cueVideoById(id);
+  }
   renderList();
 }
-const songs=()=>ALBUMS[A].songs;
-function next(){play((cur+1)%songs().length,true)}
-function prev(){play((cur-1+songs().length)%songs().length,true)}
-function shuffle(){play(Math.floor(Math.random()*songs().length),true)}
+function setPlaying(p){
+  playing=p;$("playBtn").textContent=p?"❚❚":"▶";
+  $("vinyl").classList.toggle("playing",p);renderList();
+}
+function togglePlay(){
+  if(!ready||!songs()[cur][1])return;
+  playing?player.pauseVideo():player.playVideo();
+}
+// Tìm bài kế tiếp có ID
+function step(dir){
+  const L=songs().length;let n=cur;
+  if(shuffle){const ok=songs().map((s,i)=>s[1]&&i!==cur?i:-1).filter(i=>i>=0);if(ok.length)return load(ok[Math.floor(Math.random()*ok.length)],true);}
+  for(let k=0;k<L;k++){n=(n+dir+L)%L;if(songs()[n][1])return load(n,true);}
+}
+const next=()=>step(1), prev=()=>{ if(ready&&player.getCurrentTime()>3)player.seekTo(0);else step(-1) };
+function toggleShuffle(){shuffle=!shuffle;$("shuf").classList.toggle("on",shuffle)}
+function toggleRepeat(){repeat=!repeat;$("rep").classList.toggle("on",repeat)}
 
-// YouTube IFrame API
+// Thanh tiến trình & âm lượng
+function setProgress(c,d){
+  $("curT").textContent=fmt(c);$("durT").textContent=fmt(d);
+  const p=d?c/d*100:0;$("seek").value=p;$("seek").style.setProperty("--p",p+"%");
+}
+$("seek").oninput=e=>{seeking=true;e.target.style.setProperty("--p",e.target.value+"%")};
+$("seek").onchange=e=>{if(ready)player.seekTo(player.getDuration()*e.target.value/100,true);seeking=false};
+const vol=$("vol");vol.style.setProperty("--p","80%");
+vol.oninput=()=>{vol.style.setProperty("--p",vol.value+"%");if(ready){player.setVolume(+vol.value);player.unMute()}
+  $("volIc").textContent=vol.value==0?"🔇":vol.value<50?"🔉":"🔊"};
+function toggleMute(){if(!ready)return;if(player.isMuted()){player.unMute();$("volIc").textContent="🔊"}else{player.mute();$("volIc").textContent="🔇"}}
+setInterval(()=>{if(ready&&playing&&!seeking)setProgress(player.getCurrentTime(),player.getDuration())},500);
+
+// Phím tắt: Space = play/pause, ←/→ = chuyển bài
+document.addEventListener("keydown",e=>{
+  if(e.target.id==="q")return;
+  if(e.code==="Space"){e.preventDefault();togglePlay()}
+  if(e.code==="ArrowRight")next();
+  if(e.code==="ArrowLeft")prev();
+});
+
+// YouTube chạy ngầm
 const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
 function onYouTubeIframeAPIReady(){
-  player=new YT.Player("yt",{playerVars:{rel:0},events:{
-    onReady:()=>{ready=true;play(cur,false)},
-    onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){ // tự chuyển tới bài có video tiếp theo
-      let n=cur;do{n=(n+1)%songs().length}while(!songs()[n][1]&&n!==cur);play(n,true)}},
-    onError:()=>showMsg("Video này không phát được trên web 😢",songs()[cur][0])
+  player=new YT.Player("yt",{width:1,height:1,playerVars:{rel:0,controls:0,playsinline:1},events:{
+    onReady:()=>{ready=true;player.setVolume(80);load(cur,false)},
+    onStateChange:e=>{
+      if(e.data===YT.PlayerState.PLAYING)setPlaying(true);
+      else if(e.data===YT.PlayerState.PAUSED)setPlaying(false);
+      else if(e.data===YT.PlayerState.ENDED){repeat?player.seekTo(0)||player.playVideo():next()}
+    },
+    onError:()=>{$("notice").classList.add("show");setPlaying(false)}
   }});
 }
 selectAlbum(0,false);
+
+// 📱 Mini player: hiện khi cuộn qua trình phát chính (điện thoại)
+(()=>{
+  const mini=$("mini"),mq=matchMedia("(max-width:850px)");let away=false;
+  new IntersectionObserver(([e])=>{away=!e.isIntersecting;upd()}).observe($("vinyl"));
+  function upd(){
+    mini.classList.toggle("show",mq.matches&&away);
+    mini.classList.toggle("playing",playing);
+    $("miniPlay").textContent=playing?"❚❚":"▶";
+    $("miniT").textContent=$("title").textContent;
+    $("miniS").textContent=ALBUMS[A].name;
+    const id=songs()[cur][1],art=$("miniArt");
+    const want=id?`https://i.ytimg.com/vi/${id}/default.jpg`:"";
+    if(art.dataset.src!==want){art.dataset.src=want;
+      art.outerHTML=want?`<img id="miniArt" data-src="${want}" src="${want}">`:`<span id="miniArt" class="ph" data-src=""></span>`;}
+    $("miniBar").style.width=($("seek").value||0)+"%";
+  }
+  setInterval(upd,400);mq.addEventListener("change",upd);
+})();
+
+// ‹ › Thanh album: lăn chuột cuộn ngang, ẩn/hiện mũi tên, căn giữa album đang chọn
+(()=>{
+  const e=$("eras");
+  const upd=()=>{$("arrL").classList.toggle("hide",e.scrollLeft<5);
+    $("arrR").classList.toggle("hide",e.scrollLeft+e.clientWidth>=e.scrollWidth-5)};
+  e.addEventListener("scroll",upd);addEventListener("resize",upd);
+  e.addEventListener("wheel",ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();e.scrollBy({left:ev.deltaY})}},{passive:false});
+  e.addEventListener("click",ev=>{const t=ev.target.closest(".era");if(t)t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});
+  setTimeout(upd,100);
+})();
+
+// 📸 Dây ảnh Polaroid 7 món quà dưới dây đèn Noel (✏️ sửa tên / lời nhắn ở đây)
+const GIFTS = [
+  {
+    name: "Hàng Xóm Của Tôi Totoro",
+    img: "images/gift-totoro.jpg",
+    note: "Một cuốn sách tranh thật dịu dàng của Ghibli để những ngày mệt mỏi vẫn luôn có một góc nhỏ bình yên để trở về."
+  },
+  {
+    name: "Cốc Mèo Noel",
+    img: "images/gift-mug.jpg",
+    note: "Pha một ly cacao nóng hay trà ấm vào chiếc cốc mèo nhỏ này những tối trời trở gió nha."
+  },
+  {
+    name: "Nến Thơm Cypress",
+    img: "images/gift-candle.jpg",
+    note: "Tối lạnh đốt nến thơm mùi thông, mở một album của Taylor rồi để tâm trí được nghỉ ngơi nha."
+  },
+  {
+    name: "Thiệp & Bookmark",
+    img: "images/gift-card.jpg",
+    note: "Gửi kèm thiệp nhỏ và hai chiếc bookmark xinh xắn để đánh dấu những trang sách và kỷ niệm đẹp của năm mới."
+  },
+  {
+    name: "Sô Cô La Đen 88%",
+    img: "images/gift-chocolate.jpg",
+    note: "Một chút vị đắng dịu của sô cô la đen nguyên chất — vừa ngon vừa healthy cho những lúc cần thêm năng lượng."
+  },
+  {
+    name: "Đôi Tất Ấm Mùa Đông",
+    img: "images/gift-socks.jpg",
+    note: "Mùa đông lạnh rồi, mang tất thật ấm để đi qua những ngày cuối năm thật êm ái nhé."
+  },
+  {
+    name: "Mặt Nạ Caryophy",
+    img: "images/gift-mask.jpg",
+    note: "Một chút chăm sóc dịu nhẹ sau ngày dài — nhớ luôn yêu thương và chiều chuộng bản thân mình nha."
+  }
+];
+
+let curGift = 0;
+
+// Tạo dây bóng đèn vàng lấp lánh
+(() => {
+  const b = $("bulbs"), n = 15;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "bulb";
+    const wave = Math.sin((i / (n - 1)) * Math.PI * 4);
+    s.style.setProperty("--drop", (14 + Math.abs(wave) * 14).toFixed(1) + "px");
+    s.style.setProperty("--dur", (1.8 + (i % 4) * 0.45) + "s");
+    s.style.setProperty("--del", ((i * 0.27) % 2).toFixed(2) + "s");
+    b.appendChild(s);
+  }
+})();
+
+// Treo 7 ảnh Polaroid nghiêng nhẹ
+(() => {
+  const tilts = [-3.2, 2.4, -1.8, 3.0, -2.5, 2.2, -2.8];
+  const drops = [0, 8, -2, 6, 2, -4, 6];
+  const box = $("polaroids");
+  GIFTS.forEach((g, i) => {
+    const el = document.createElement("div");
+    el.className = "polaroid";
+    el.style.setProperty("--rot", tilts[i % tilts.length] + "deg");
+    el.style.setProperty("--dy", drops[i % drops.length] + "px");
+    el.innerHTML = `
+      <span class="pin"></span>
+      <div class="polaroid-img"><img src="${g.img}" alt="${g.name}" loading="lazy"></div>
+      <div class="polaroid-cap">${g.name}</div>
+      <span class="polaroid-tap">chạm để đọc lời nhắn ✨</span>`;
+    el.onclick = () => openGiftModal(i);
+    box.appendChild(el);
+  });
+})();
+
+function openGiftModal(i) {
+  curGift = (i + GIFTS.length) % GIFTS.length;
+  const g = GIFTS[curGift];
+  $("gmImg").src = g.img;
+  $("gmImg").alt = g.name;
+  $("gmTitle").textContent = g.name;
+  $("gmNote").textContent = g.note;
+  $("gmCount").textContent = `Món quà ${curGift + 1} / ${GIFTS.length}`;
+  $("gmodal").classList.add("show");
+}
+function stepGift(d) { openGiftModal(curGift + d); }
+function closeGiftModal() { $("gmodal").classList.remove("show"); }
+
+document.addEventListener("keydown", e => {
+  if (!$("gmodal").classList.contains("show")) return;
+  if (e.key === "Escape") closeGiftModal();
+});
+
+// ❄️ Tuyết rơi
+(()=>{
+  const c=$("snow"),x=c.getContext("2d");let W,H,flakes=[];
+  const resize=()=>{W=c.width=innerWidth;H=c.height=innerHeight};
+  resize();addEventListener("resize",resize);
+  const N=Math.min(160,Math.floor(innerWidth/8));
+  for(let i=0;i<N;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,
+    s:Math.random()*1+0.4,d:Math.random()*Math.PI*2,o:Math.random()*0.6+0.4});
+  (function draw(){
+    x.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.d+=0.01;f.y+=f.s;f.x+=Math.sin(f.d)*0.6;
+      if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+      if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);
+      x.fillStyle=`rgba(255,255,255,${f.o})`;x.shadowColor="#fff";x.shadowBlur=f.r*2;x.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
 </script>
 </body>
 </html>
