@@ -689,9 +689,8 @@ function openGiftModal(i) {
   $("gmTitle").textContent = g.name;
   $("gmNote").textContent = g.note;
   $("gmCount").textContent = `Món quà ${curGift + 1} / ${GIFTS.length}`;
-  const savedFb = localStorage.getItem("fb_gift_" + curGift) || "";
-  $("gmFb").value = savedFb;
-  $("gmStatus").textContent = savedFb ? "✨ Đã gửi cho Secret Santa" : "";
+  $("gmFb").value = "";
+  $("gmStatus").textContent = "";
   $("gmSend").disabled = false;
   $("gmodal").classList.add("show");
 }
@@ -702,7 +701,6 @@ async function sendGiftFeedback() {
   const text = $("gmFb").value.trim();
   if (!text) { $("gmStatus").textContent = "Baby viết vài chữ trước nha ✨"; return; }
   const g = GIFTS[curGift];
-  localStorage.setItem("fb_gift_" + curGift, text);
   if (!FEEDBACK_EMAIL || FEEDBACK_EMAIL === "YOUR_EMAIL@gmail.com") {
     $("gmStatus").textContent = "⚠️ Chưa điền email nhận trong code!";
     return;
@@ -710,9 +708,12 @@ async function sendGiftFeedback() {
   const btn = $("gmSend");
   btn.disabled = true;
   $("gmStatus").textContent = "Đang gửi tới Secret Santa...";
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 12000);
   try {
     const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FEEDBACK_EMAIL), {
       method: "POST",
+      signal: ac.signal,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         _subject: "🎄 Baby feedback món: " + g.name,
@@ -722,13 +723,15 @@ async function sendGiftFeedback() {
       })
     });
     if (res.ok) {
+      $("gmFb").value = "";
       $("gmStatus").textContent = "✨ Đã gửi tới Secret Santa rồi nha!";
     } else {
       $("gmStatus").textContent = "Gửi chưa được, thử lại giúp mình nhé 😢";
     }
   } catch {
-    $("gmStatus").textContent = "Lỗi mạng rồi, thử lại giúp mình nhé 😢";
+    $("gmStatus").textContent = "Kết nối chậm/lỗi rồi, thử lại giúp mình nhé 😢";
   } finally {
+    clearTimeout(timer);
     btn.disabled = false;
   }
 }
