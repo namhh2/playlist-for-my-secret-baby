@@ -708,32 +708,34 @@ async function sendGiftFeedback() {
   const btn = $("gmSend");
   btn.disabled = true;
   $("gmStatus").textContent = "Đang gửi tới Secret Santa...";
-  const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), 45000);
-  try {
-    const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FEEDBACK_EMAIL), {
-      method: "POST",
-      signal: ac.signal,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: "🎄 Baby feedback món: " + g.name,
-        "Món quà": g.name,
-        "Lời nhắn của Baby": text,
-        _captcha: "false"
-      })
-    });
-    if (res.ok) {
-      $("gmFb").value = "";
-      $("gmStatus").textContent = "✨ Đã gửi tới Secret Santa rồi nha!";
-    } else {
-      $("gmStatus").textContent = "Gửi chưa được, thử lại giúp mình nhé 😢";
-    }
-  } catch {
-    $("gmStatus").textContent = "Kết nối chậm/lỗi rồi, thử lại giúp mình nhé 😢";
-  } finally {
-    clearTimeout(timer);
-    btn.disabled = false;
+  const payload = JSON.stringify({
+    _subject: "🎄 Baby feedback món: " + g.name,
+    "Món quà": g.name,
+    "Lời nhắn của Baby": text,
+    _captcha: "false"
+  });
+  let ok = false;
+  for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 60000);
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FEEDBACK_EMAIL), {
+        method: "POST",
+        signal: ac.signal,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: payload
+      });
+      if (res.ok) ok = true;
+    } catch {}
+    finally { clearTimeout(timer); }
   }
+  if (ok) {
+    $("gmFb").value = "";
+    $("gmStatus").textContent = "✨ Đã gửi tới Secret Santa rồi nha!";
+  } else {
+    $("gmStatus").textContent = "Kết nối chậm/lỗi rồi, thử bấm gửi lại nhé 😢";
+  }
+  btn.disabled = false;
 }
 
 // 🔐 Lá thư đã mã hóa (không chứa mật khẩu hay nội dung thư gốc trong code)
