@@ -709,7 +709,7 @@ async function sendGiftFeedback() {
   btn.disabled = true;
   $("gmStatus").textContent = "Đang gửi tới Secret Santa...";
   const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), 12000);
+  const timer = setTimeout(() => ac.abort(), 45000);
   try {
     const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FEEDBACK_EMAIL), {
       method: "POST",
