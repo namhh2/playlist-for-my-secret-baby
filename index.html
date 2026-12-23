@@ -11,7 +11,7 @@
 .envelope .seal{top:106px!important}</style>
 <style>.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(26px,5vw,46px)!important;color:var(--accent)!important;transition:color .6s}
 .lyric{color:var(--muted);font-style:italic;font-size:clamp(14px,2vw,18px);margin-top:10px!important;letter-spacing:.5px}</style>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg1:#1a0f1f;--bg2:#0f0a14;--accent:#e8a0c8;--text:#f5eef8;--muted:#c9b3c6;--card:#ffffff12}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -58,25 +58,40 @@
 
   /* ===== Lá thư ===== */
   .letter{align-self:start;position:sticky;top:20px}
-  .envelope{position:relative;height:200px;width:300px;margin:20px auto 0;cursor:pointer;perspective:800px}
-  .env-body{position:absolute;inset:0;background:linear-gradient(160deg,#c8323c,#8e1b24);border-radius:10px;box-shadow:0 15px 40px #0008;z-index:3;overflow:hidden}
+  .envelope{position:relative;height:200px;width:300px;max-width:100%;margin:18px auto 0;cursor:pointer;perspective:800px;transition:height .5s ease}
+  .env-body{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(160deg,#c8323c,#8e1b24);border-radius:10px;box-shadow:0 15px 40px #0008;z-index:3;overflow:hidden;transition:opacity .4s}
   .env-body::before,.env-body::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:110px solid #a5222c}
   .env-body::before{left:0;border-right:150px solid transparent}
   .env-body::after{right:0;border-left:150px solid transparent}
   .flap{position:absolute;top:0;left:0;right:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;
-        border-top:110px solid #b52a34;transform-origin:top;transition:transform .6s;z-index:4}
+        border-top:110px solid #b52a34;transform-origin:top;transition:transform .5s,opacity .4s;z-index:4}
   .seal{position:absolute;left:50%;top:92px;transform:translate(-50%,-50%);font-size:34px;z-index:5;transition:opacity .3s;filter:drop-shadow(0 3px 5px #0006)}
-  .paper{position:absolute;left:14px;right:14px;top:10px;height:180px;background:#fffaf0;border-radius:6px;z-index:2;
-         transition:transform .7s .3s, height .7s .3s;padding:22px;color:#4a2a2a;overflow:auto;box-shadow:0 5px 20px #0005}
-  .paper h4{font-family:'Playfair Display',serif;font-style:italic;color:#c8323c;font-size:22px;margin-bottom:12px}
-  .paper p{font-family:'Playfair Display',serif;font-size:17px;line-height:1.7;white-space:pre-wrap}
-  .paper .sign{text-align:right;margin-top:16px;color:#c8323c}
-  .envelope.open .flap{transform:rotateX(180deg);z-index:1}
-  .envelope.open .seal{opacity:0}
-  .envelope.open .paper{transform:translateY(-170px);height:360px;z-index:6}
-  .envelope.open{margin-top:190px}
+  .paper{position:absolute;left:14px;right:14px;top:12px;height:176px;background:#fffdf7;border:1px solid #e8dac2;border-radius:12px;z-index:2;
+         transition:all .55s cubic-bezier(.2,1,.3,1);padding:20px 18px;color:#3a2720;overflow:hidden;box-shadow:0 10px 30px #0006;
+         display:flex;flex-direction:column;cursor:default}
+  .paper h4{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:600;color:#b82935;font-size:18px;margin-bottom:10px;line-height:1.35}
+  .paper-body{flex:1;overflow-y:auto;padding-right:6px}
+  .paper p{font-family:'Lora',Georgia,serif;font-size:14.5px;line-height:1.78;color:#3a2720;white-space:pre-wrap;word-break:break-word}
+  .paper .sign{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:600;text-align:right;margin-top:14px;color:#b82935;font-size:14.5px}
+  .paper-actions{display:none;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #e2d3ba}
+  .paper-actions button{background:#f4ead8;color:#6e3a32;border:none;padding:6px 12px;border-radius:20px;font-family:Inter,sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s}
+  .paper-actions button:hover{background:#ead9bc}
+  .envelope.open{height:480px;cursor:default}
+  .envelope.open .flap{transform:rotateX(180deg);opacity:0;z-index:1;pointer-events:none}
+  .envelope.open .env-body{opacity:0;pointer-events:none}
+  .envelope.open .seal{opacity:0;pointer-events:none}
+  .envelope.open .paper{left:0;right:0;top:0;height:480px;z-index:6;padding:22px 18px 14px;box-shadow:0 18px 45px #0009}
+  .envelope.open .paper-actions{display:flex}
   .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;font-style:italic}
   .letter-title{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:var(--accent);text-align:center}
+
+  /* Popup đọc thư toàn màn hình */
+  .lmodal-card{background:#fffdf7;color:#3a2720;border:1px solid #e8dac2;border-radius:16px;max-width:560px;width:100%;max-height:86vh;
+               padding:32px 28px 26px;position:relative;box-shadow:0 28px 70px #000c;display:flex;flex-direction:column;animation:popIn .28s ease}
+  .lmodal-card h4{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:600;color:#b82935;font-size:24px;margin-bottom:14px}
+  .lmodal-body{overflow-y:auto;padding-right:6px;flex:1}
+  .lmodal-card p{font-family:'Lora',Georgia,serif;font-size:16.5px;line-height:1.9;color:#3a2720;white-space:pre-wrap;word-break:break-word}
+  .lmodal-card .sign{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:600;text-align:right;margin-top:18px;color:#b82935;font-size:16px}
 
   /* ===== Trình phát ===== */
   .player{position:sticky;top:20px;align-self:start;background:var(--card);border-radius:24px;padding:30px;
@@ -210,6 +225,22 @@
   .gmodal-nav:hover{background:var(--accent);color:var(--bg2)}
   .gmodal-nav.prev{left:-56px}.gmodal-nav.next{right:-56px}
 
+  /* Popup mật khẩu lá thư */
+  .pbox{background:linear-gradient(160deg,var(--bg1),var(--bg2));border:1px solid #ffffff28;border-radius:22px;
+        max-width:380px;width:100%;padding:28px 24px 24px;text-align:center;position:relative;
+        box-shadow:0 24px 70px #000c;animation:popIn .28s cubic-bezier(.2,1.15,.4,1)}
+  .pbox h4{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--accent);margin-bottom:10px}
+  .pbox .pq{font-size:15px;color:var(--text);margin-bottom:16px;line-height:1.5}
+  .pbox input{width:100%;padding:12px 16px;border-radius:30px;border:1px solid #ffffff30;background:#ffffff14;
+              color:#fff;font-size:16px;text-align:center;outline:none;transition:border-color .2s}
+  .pbox input:focus{border-color:var(--accent)}
+  .pbox .pbtn{margin-top:14px;width:100%;padding:12px;border:none;border-radius:30px;background:var(--accent);
+              color:var(--bg2);font-weight:700;font-size:15px;cursor:pointer;transition:filter .2s}
+  .pbox .pbtn:hover{filter:brightness(1.1)}
+  .pbox .perr{min-height:20px;margin-top:10px;font-size:13px;color:#ff9e9e}
+  .pbox.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+
   /* ===== Responsive ===== */
   *{-webkit-tap-highlight-color:transparent}
   @media(max-width:850px){
@@ -229,7 +260,11 @@
     ul{max-height:none}
     li{padding:13px 10px}
     .album-head h3{font-size:22px}
-    .envelope.open{margin-top:170px}
+    .envelope.open{height:440px}
+    .envelope.open .paper{height:440px}
+    .lmodal-card{padding:26px 20px 22px}
+    .lmodal-card h4{font-size:21px}
+    .lmodal-card p{font-size:15.5px;line-height:1.82}
     #q{font-size:16px} /* tránh iPhone tự zoom */
     .gifts{padding:10px 12px 10px;margin-top:14px}
     .polaroids{gap:26px 14px}
@@ -264,13 +299,27 @@
 
 <div class="wrap">
   <section class="letter">
-    <div class="letter-title">💌 A Letter for You</div>
-    <div class="envelope" id="envelope" onclick="this.classList.toggle('open')">
-      <div class="paper">
-        <h4>Merry Christmas 🎄</h4>
-        <!-- ✏️ Sửa nội dung thư ở đây -->
-        <p>123456</p>
-        <div class="sign">— Love you 🎄</div>
+    <div class="letter-title">💌 A Letter for You </div>
+    <div class="envelope" id="envelope" onclick="clickEnvelope()">
+      <div class="paper" onclick="event.stopPropagation()">
+        <h4 id="letterHead">Hii Secret Baby của tớ,</h4>
+        <div class="paper-body">
+          <!-- ✏️ Sửa nội dung thư ở đây -->
+          <p id="letterText">Đây là bức thứ 3 nè, baby đang đọc thì chắc nhập được code rồi đúng không?
+
+Ý tưởng này mình lên từ hôm trước rùi, tạo cho Baby playlist nhạc của Taylor Swift - hehe, mình cũng là fan Taylor Swift - với mấy cái note nhỏ cho từng món quà thoi.
+
+Hông biết Baby dùng hợp mấy món quà mình tặng không. Lúc mua quà cho Baby cũng lên danh sách các kiểu, mà cũng hơi suy nghĩ đắn đo vài thứ. Chuẩn bị quà cho Baby mình vui lắm, mình học cách gói quà, tập viết thư tay các thứ =))))
+
+Cảm ơn tô mỳ + kẹo Chocolate hôm bữa nha, tuần này Baby bận rồi. Nếu tuần sau Baby rảnh, cứ nhắn tin cho mình, mình dẫn đi Foodtour bên Bình Thạnh nha.
+
+Chúc bạn tháng 12 ở Sài Gòn thật nhiều niềm vui, giáng sinh an lành bên gia đình và bạn bè. Và của năm 2027 sẽ luôn vững tâm trong cuộc sống và thành công.</p>
+          <div class="sign" id="letterSign">-- Secret Santa --</div>
+        </div>
+        <div class="paper-actions">
+          <button onclick="openLetterModal()">⤢ Đọc rộng hơn</button>
+          <button onclick="closeEnvelope()">Đóng thư ✕</button>
+        </div>
       </div>
       <div class="env-body"></div>
       <div class="flap"></div>
@@ -280,7 +329,7 @@
         <div><small>to</small> Baby Nguyễn Hà</div>
       </div>
     </div>
-    <div class="hint">Bấm vào phong thư để mở ✨</div>
+    <div class="hint" id="letterHint">🔐 Baby nhập code để đọc nha ✨</div>
   </section>
 
   <section class="player">
@@ -318,7 +367,7 @@
 
 <section class="gifts" id="gifts">
   <div class="gifts-head">
-    <h2>📸 Vài Món Quà Nhỏ Xinh Cho Baby Nguyễn Hà</h2>
+    <h2>📸 Vài Điều Nhắn Nhủ Cho Baby </h2>
     <p>Baby click vào từng tấm để đọc lời nhắn nhoo ✨</p>
   </div>
 
@@ -346,6 +395,28 @@
   </div>
 </div>
 
+<div class="gmodal" id="passModal" onclick="if(event.target===this)closePassModal()">
+  <div class="pbox" id="pbox">
+    <button class="gmodal-close" onclick="closePassModal()" aria-label="Đóng">✕</button>
+    <h4>🔐 Code bí mật</h4>
+    <p class="pq">Tên quán mỳ cay baby thích ăn?</p>
+    <input id="passInput" type="text" placeholder="Nhập câu trả lời..." autocomplete="off" onkeydown="if(event.key==='Enter')checkPass()">
+    <button class="pbtn" onclick="checkPass()">Mở thư ✨</button>
+    <div class="perr" id="passErr"></div>
+  </div>
+</div>
+
+<div class="gmodal" id="letterModal" onclick="if(event.target===this)closeLetterModal()">
+  <div class="lmodal-card">
+    <button class="gmodal-close" onclick="closeLetterModal()" aria-label="Đóng">✕</button>
+    <h4 id="lmHead"></h4>
+    <div class="lmodal-body">
+      <p id="lmText"></p>
+      <div class="sign" id="lmSign"></div>
+    </div>
+  </div>
+</div>
+
 <div class="mini" id="mini">
   <span id="miniArt" class="ph"></span>
   <div class="t" onclick="document.querySelector('.player').scrollIntoView({behavior:'smooth'})"><b id="miniT">—</b><small id="miniS"></small></div>
@@ -365,29 +436,29 @@
    ========================================================= */
 const ALBUMS = [
  {name:"Taylor Swift", year:2006, c:"#7dd3c0", t:"#0c2a25", bg1:"#1f5c52", bg2:"#071512", accent:"#9ff0dc", muted:"#a8cfc6",
-  songs:[["Tim McGraw","GkD20ajVxnY"],["Picture to Burn",""],["Teardrops on My Guitar","xKCek6_dB0M"],["A Place in This World",""],["Cold as You",""],["The Outside",""],["Tied Together with a Smile",""],["Stay Beautiful",""],["Should've Said No",""],["Mary's Song (Oh My My My)",""],["Our Song","Jb2stN7kH28"]]},
+  songs:[["Tim McGraw","GkD20ajVxnY"],["Picture to Burn","ykB8tAS5xgA"],["Teardrops on My Guitar","xKCek6_dB0M"],["A Place in This World","fgZ2q0yyUGA"],["Cold as You","SoXPvCcFibo"],["The Outside","L4hOi4KvRY0"],["Tied Together with a Smile","bsBjeTDcnPU"],["Stay Beautiful","6BOPfGQLUH8"],["Should've Said No","dUisZV--Nbs"],["Mary's Song (Oh My My My)","iVfVuptgjeU"],["Our Song","Jb2stN7kH28"]]},
  {name:"Fearless", year:2008, c:"#f2c66d", t:"#3a2a05", bg1:"#7a5a1c", bg2:"#1a1206", accent:"#ffd98a", muted:"#e3cfa0",
-  songs:[["Fearless",""],["Fifteen","Pb-K2tXWK4w"],["Love Story","8xg3vE8Ie_E"],["Hey Stephen",""],["White Horse","D1Xr-JFLxik"],["You Belong With Me","VuNIsY6JdUw"],["Breathe",""],["Tell Me Why",""],["You're Not Sorry",""],["The Way I Loved You",""],["Forever & Always",""],["The Best Day",""],["Change",""]]},
+  songs:[["Fearless","7lLigiVgJsE"],["Fifteen","Pb-K2tXWK4w"],["Love Story","8xg3vE8Ie_E"],["Hey Stephen","tMhiHrL7rPE"],["White Horse","D1Xr-JFLxik"],["You Belong With Me","VuNIsY6JdUw"],["Breathe","qsUK-BG5OQQ"],["Tell Me Why","cwFbq-70EwE"],["You're Not Sorry","edzYhm7V1Tc"],["The Way I Loved You","DlexmDDSDZ0"],["Forever & Always","Me9uqsQ_hPY"],["The Best Day","KZeI9I875Ig"],["Change","jwWR1cQTKyw"]]},
  {name:"Speak Now", year:2010, c:"#b57edc", t:"#25103a", bg1:"#5b2d7d", bg2:"#130a1c", accent:"#d6a8ff", muted:"#c7b0dc",
-  songs:[["Mine","XPBwXKgDTdE"],["Sparks Fly",""],["Back to December","QUwxKWT6m7U"],["Speak Now",""],["Dear John",""],["Mean","jYa1eI1hpDE"],["The Story of Us",""],["Never Grow Up",""],["Enchanted",""],["Better Than Revenge",""],["Innocent",""],["Haunted",""],["Last Kiss",""],["Long Live",""]]},
+  songs:[["Mine","XPBwXKgDTdE"],["Sparks Fly","UlFrV5GJA_4"],["Back to December","QUwxKWT6m7U"],["Speak Now","4PnlKsgpopw"],["Dear John","N-FYySSy0rM"],["Mean","jYa1eI1hpDE"],["The Story of Us","7J7fvzGxVYQ"],["Never Grow Up","maEVfpxDB8k"],["Enchanted","igIfiqqVHtA"],["Better Than Revenge","KaTrCOBBJ1I"],["Innocent","vO6JqQpJboY"],["Haunted","4cC6fw8EqWU"],["Last Kiss","6InmFjIVAv0"],["Long Live","F5TMU6916U8"]]},
  {name:"Red", year:2012, c:"#c8323c", t:"#fff1e6", bg1:"#7a1218", bg2:"#1a0507", accent:"#ff6b6b", muted:"#e6b3a8",
-  songs:[["State of Grace",""],["Red","Zlot0i3Zykw"],["Treacherous",""],["I Knew You Were Trouble","vNoKguSdy4Y"],["All Too Well",""],["22","AgFeZr5ptV8"],["I Almost Do",""],["We Are Never Ever Getting Back Together","WA4iX5D9Z64"],["Stay Stay Stay",""],["The Last Time",""],["Holy Ground",""],["Sad Beautiful Tragic",""],["The Lucky One",""],["Everything Has Changed","w1oM3kQpXRo"],["Starlight",""],["Begin Again",""]]},
+  songs:[["State of Grace","vTXOY6-ebF0"],["Red","Zlot0i3Zykw"],["Treacherous","u1D1AgDfreg"],["I Knew You Were Trouble","vNoKguSdy4Y"],["All Too Well","sRxrwjOtIag"],["22","AgFeZr5ptV8"],["I Almost Do","w1AV_35zVwU"],["We Are Never Ever Getting Back Together","WA4iX5D9Z64"],["Stay Stay Stay","OhJ-S9Nrh7Q"],["The Last Time","pCH4QrSx2Jg"],["Holy Ground","S4PuN-IWi2g"],["Sad Beautiful Tragic","jQfB4Gahi3I"],["The Lucky One","4LtQxA_ooLk"],["Everything Has Changed","w1oM3kQpXRo"],["Starlight","lPvcwgEuKTg"],["Begin Again","dXNZaHuKWNA"]]},
  {name:"1989", year:2014, c:"#7fc8f8", t:"#082a40", bg1:"#2a6a94", bg2:"#06131c", accent:"#a8ddff", muted:"#b8d6ea",
-  songs:[["Welcome to New York",""],["Blank Space","e-ORhEE9VVg"],["Style","-CmadmM5cOk"],["Out of the Woods","JLf9q36UsBk"],["All You Had to Do Was Stay",""],["Shake It Off","nfWlot6h_JM"],["I Wish You Would",""],["Bad Blood","QcIy9NiNbmo"],["Wildest Dreams","IdneKLhsWOQ"],["How You Get the Girl",""],["This Love",""],["I Know Places",""],["Clean",""]]},
+  songs:[["Welcome to New York","FsGdznlfE2U"],["Blank Space","e-ORhEE9VVg"],["Style","-CmadmM5cOk"],["Out of the Woods","JLf9q36UsBk"],["All You Had to Do Was Stay","Wo93B0s7QcY"],["Shake It Off","nfWlot6h_JM"],["I Wish You Would","89aQIli8aVU"],["Bad Blood","QcIy9NiNbmo"],["Wildest Dreams","IdneKLhsWOQ"],["How You Get the Girl","LFKAS9mgn3c"],["This Love","mvxQYPR4lmU"],["I Know Places","gG68jqw_Ge8"],["Clean","AppsjTInqiw"]]},
  {name:"reputation", year:2017, c:"#2b2b2b", t:"#e8e8e8", bg1:"#3a3a3a", bg2:"#050505", accent:"#d4d4d4", muted:"#9a9a9a",
-  songs:[["...Ready for It?","wIft-t-MQuE"],["End Game","dfnCAmr569k"],["I Did Something Bad",""],["Don't Blame Me",""],["Delicate","tCXGJQYZ9JA"],["Look What You Made Me Do","3tmd-ClpJxA"],["So It Goes...",""],["Gorgeous",""],["Getaway Car",""],["King of My Heart",""],["Dancing with Our Hands Tied",""],["Dress",""],["This Is Why We Can't Have Nice Things",""],["Call It What You Want",""],["New Year's Day",""]]},
+  songs:[["...Ready for It?","wIft-t-MQuE"],["End Game","dfnCAmr569k"],["I Did Something Bad","xYLxUJ9v6KU"],["Don't Blame Me","kRJKB291Z1g"],["Delicate","tCXGJQYZ9JA"],["Look What You Made Me Do","3tmd-ClpJxA"],["So It Goes...","iAv1Y1YIwm8"],["Gorgeous","EUoe7cf0HYw"],["Getaway Car","FhPLQVlUiNQ"],["King of My Heart","5U7bF68xcRg"],["Dancing with Our Hands Tied","erGyUphZSt8"],["Dress","FNEoPctNIUE"],["This Is Why We Can't Have Nice Things","6Z3QJ4L1Bg0"],["Call It What You Want","V54CEElTF_U"],["New Year's Day","KkvTYrFIxNM"]]},
  {name:"Lover", year:2019, c:"#f7a8d0", t:"#4a1030", bg1:"#b5577f", bg2:"#2a0f1e", accent:"#ffc4e1", muted:"#f0c8dc",
-  songs:[["I Forgot That You Existed",""],["Cruel Summer","ic8j13piAhQ"],["Lover","-BjZmE2gtdo"],["The Man","AqAJLh9wuZ0"],["The Archer",""],["I Think He Knows",""],["Miss Americana & The Heartbreak Prince",""],["Paper Rings",""],["Cornelia Street",""],["Death by a Thousand Cuts",""],["London Boy",""],["Soon You'll Get Better",""],["False God",""],["You Need to Calm Down","Dkk9gvTmCXY"],["Afterglow",""],["ME!","FuXNumBwDOM"],["It's Nice to Have a Friend",""],["Daylight",""]]},
+  songs:[["I Forgot That You Existed","p1cEvNn88jM"],["Cruel Summer","ic8j13piAhQ"],["Lover","-BjZmE2gtdo"],["The Man","AqAJLh9wuZ0"],["The Archer","8KpKc3C9V3w"],["I Think He Knows","2d1wKn-oJnA"],["Miss Americana & The Heartbreak Prince","Kwf7P2GNAVw"],["Paper Rings","8zdg-pDF10g"],["Cornelia Street","VikHHWrgb4Y"],["Death by a Thousand Cuts","GTEFSuFfgnU"],["London Boy","VsKoOH6DVys"],["Soon You'll Get Better","tMoW5G5LU08"],["False God","acQXa5ArHIk"],["You Need to Calm Down","Dkk9gvTmCXY"],["Afterglow","8HxbqAsppwU"],["ME!","FuXNumBwDOM"],["It's Nice to Have a Friend","eaP1VswBF28"],["Daylight","u9raS7-NisU"]]},
  {name:"folklore", year:2020, c:"#c9c2b6", t:"#2a2722", bg1:"#5e5a52", bg2:"#14130f", accent:"#e8e2d6", muted:"#b5aea2",
-  songs:[["the 1",""],["cardigan","K-a8s8OLBSE"],["the last great american dynasty",""],["exile","osdoLjUNFnA"],["my tears ricochet",""],["mirrorball",""],["seven",""],["august",""],["this is me trying",""],["illicit affairs",""],["invisible string",""],["mad woman",""],["epiphany",""],["betty",""],["peace",""],["hoax",""]]},
+  songs:[["the 1","KsZ6tROaVOQ"],["cardigan","K-a8s8OLBSE"],["the last great american dynasty","2s5xdY6MCeI"],["exile","osdoLjUNFnA"],["my tears ricochet","OWbDJFtHl3w"],["mirrorball","KaM1bCuG4xo"],["seven","pEY-GPsru_E"],["august","nn_0zPAfyo8"],["this is me trying","9bdLTPNrlEg"],["illicit affairs","MLV2SJKWk4M"],["invisible string","OuFnpmGwg5k"],["mad woman","6DP4q_1EgQQ"],["epiphany","DUnDkI7l9LQ"],["betty","6TAPqXkZW_I"],["peace","HpxX4ZE4KWE"],["hoax","ryLGxpjwAhM"]]},
  {name:"evermore", year:2020, c:"#c47a3d", t:"#2a1608", bg1:"#6b3f1d", bg2:"#160c05", accent:"#f0a868", muted:"#d6b394",
-  songs:[["willow","RsEZmictANA"],["champagne problems",""],["gold rush",""],["'tis the damn season",""],["tolerate it",""],["no body, no crime",""],["happiness",""],["dorothea",""],["coney island",""],["ivy",""],["cowboy like me",""],["long story short",""],["marjorie",""],["closure",""],["evermore",""]]},
+  songs:[["willow","RsEZmictANA"],["champagne problems","wMpqCRF7TKg"],["gold rush","Pz-f9mM3Ms8"],["'tis the damn season","WuvhOD-mP8M"],["tolerate it","ukxEKY_7MOc"],["no body, no crime","IEPomqor2A8"],["happiness","tP4TTgt4nb0"],["dorothea","zI4DS5GmQWE"],["coney island","c_p_TBaHvos"],["ivy","9nIOx-ezlzA"],["cowboy like me","YPlNBb6I8qU"],["long story short","rqQHa2HcGtM"],["marjorie","hP6QpMeSG6s"],["closure","AIFnKqIeEdY"],["evermore","EXLgZZE072g"]]},
  {name:"Midnights", year:2022, c:"#3b4a9e", t:"#e6e9ff", bg1:"#26306e", bg2:"#070918", accent:"#a9b6ff", muted:"#a3abd6",
-  songs:[["Lavender Haze","h8DLofLM7No"],["Maroon",""],["Anti-Hero","b1kbLwvqugk"],["Snow on the Beach",""],["You're On Your Own, Kid",""],["Midnight Rain",""],["Question...?",""],["Vigilante Shit",""],["Bejeweled","b7QlX3yR2xs"],["Labyrinth",""],["Karma","XzOvgu3GPwY"],["Sweet Nothing",""],["Mastermind",""]]},
+  songs:[["Lavender Haze","h8DLofLM7No"],["Maroon","lvHZjvIyqsk"],["Anti-Hero","b1kbLwvqugk"],["Snow on the Beach","2CnUYMmEHrs"],["You're On Your Own, Kid","7Gbg6Z70J7E"],["Midnight Rain","Odh9ddPUkEY"],["Question...?","xxrf_QBD5DE"],["Vigilante Shit","Uoey4W_3bos"],["Bejeweled","b7QlX3yR2xs"],["Labyrinth","xTXsKMXUi7w"],["Karma","XzOvgu3GPwY"],["Sweet Nothing","rn0brgg2BpI"],["Mastermind","Tmz1lz0zcLQ"]]},
  {name:"The Tortured Poets Department", year:2024, c:"#e8e0d0", t:"#2a2620", bg1:"#6e675c", bg2:"#12110e", accent:"#f5efe3", muted:"#c2bab0",
-  songs:[["Fortnight","q3zqJs7JUCQ"],["The Tortured Poets Department",""],["My Boy Only Breaks His Favorite Toys",""],["Down Bad",""],["So Long, London",""],["But Daddy I Love Him",""],["Fresh Out the Slammer",""],["Florida!!!",""],["Guilty as Sin?",""],["Who's Afraid of Little Old Me?",""],["I Can Fix Him (No Really I Can)",""],["loml",""],["I Can Do It With a Broken Heart",""],["The Smallest Man Who Ever Lived",""],["The Alchemy",""],["Clara Bow",""]]},
+  songs:[["Fortnight","q3zqJs7JUCQ"],["The Tortured Poets Department","RQMz4JDbtmI"],["My Boy Only Breaks His Favorite Toys","wRKXAAV6jh4"],["Down Bad","EVbtjaWXQVg"],["So Long, London","CCUr2pNJft4"],["But Daddy I Love Him","U2W173hRfyA"],["Fresh Out the Slammer","0EKbEP2L32M"],["Florida!!!","uEssK8o3jKg"],["Guilty as Sin?","OOYlWF6V8t8"],["Who's Afraid of Little Old Me?","vOZFiX6hDXQ"],["I Can Fix Him (No Really I Can)","OKWfv-x2rdU"],["loml","GZ4vaTRn0HU"],["I Can Do It With a Broken Heart","i8_w_m6HLJ0"],["The Smallest Man Who Ever Lived","Atdzfj8LcuY"],["The Alchemy","iMMUAd66vxo"],["Clara Bow","fcVUbmdQfaE"]]},
  {name:"The Life of a Showgirl", year:2025, c:"#f08a3c", t:"#2a1204", bg1:"#a8501a", bg2:"#1a0b04", accent:"#7fe0c8", muted:"#f0c8a8",
-  songs:[["The Fate of Ophelia",""],["Elizabeth Taylor",""],["Opalite",""],["Father Figure",""],["Eldest Daughter",""],["Ruin the Friendship",""],["Actually Romantic",""],["Wi$h Li$t",""],["Wood",""],["CANCELLED!",""],["Honey",""],["The Life of a Showgirl",""]]},
+  songs:[["The Fate of Ophelia","ko70cExuzZM"],["Elizabeth Taylor","WqbJT_vC0rs"],["Opalite","1FVF-9KQiPo"],["Father Figure","98SmlWOKuME"],["Eldest Daughter","HwQnW_ZRKhc"],["Ruin the Friendship","WQCPl5rTMDQ"],["Actually Romantic","FnEg1RgmqO4"],["Wi$h Li$t","wqgUzLHgNMI"],["Wood","6m50keINEOI"],["CANCELLED!","F-5XoUZ42Tc"],["Honey","4-EzK5UB40U"],["The Life of a Showgirl","GehLYC5_zQg"]]},
 ];
 
 let A=0, cur=0, player, ready=false, playing=false, shuffle=false, repeat=false, seeking=false;
@@ -472,7 +543,7 @@ setInterval(()=>{if(ready&&playing&&!seeking)setProgress(player.getCurrentTime()
 
 // Phím tắt: Space = play/pause, ←/→ = chuyển bài
 document.addEventListener("keydown",e=>{
-  if(e.target.id==="q")return;
+  if(e.target.tagName==="INPUT")return;
   if(e.code==="Space"){e.preventDefault();togglePlay()}
   if(e.code==="ArrowRight")next();
   if(e.code==="ArrowLeft")prev();
@@ -528,37 +599,37 @@ const GIFTS = [
   {
     name: "Hàng Xóm Của Tôi Totoro",
     img: "images/gift-totoro.jpg",
-    note: "Một cuốn sách tranh thật dịu dàng của Ghibli để những ngày mệt mỏi vẫn luôn có một góc nhỏ bình yên để trở về."
+    note: "Tác phẩm này của Ghibli hay lắm, Baby đọc để quên những ngày mệt mỏi, vẫn luôn có một góc bình yên vào cuối ngày nha."
   },
   {
-    name: "Cốc Mèo Noel",
+    name: "Ly Sứ Mèo ",
     img: "images/gift-mug.jpg",
-    note: "Pha một ly cacao nóng hay trà ấm vào chiếc cốc mèo nhỏ này những tối trời trở gió nha."
+    note: "Ly sứ nhắc nhở BaBy chăm uống nước hàng ngày nè."
   },
   {
-    name: "Nến Thơm Cypress",
+    name: "Nến Thơm ",
     img: "images/gift-candle.jpg",
-    note: "Tối lạnh đốt nến thơm mùi thông, mở một album của Taylor rồi để tâm trí được nghỉ ngơi nha."
+    note: "Santa mua mùi cây bách Nhật Bản, không biết Baby có thích không, nhưng mà mùi này thư giãn và dễ ngủ nha."
   },
   {
-    name: "Thiệp & Bookmark",
+    name: "Thiệp ",
     img: "images/gift-card.jpg",
-    note: "Gửi kèm thiệp nhỏ và hai chiếc bookmark xinh xắn để đánh dấu những trang sách và kỷ niệm đẹp của năm mới."
+    note: "Hehe không ngờ Baby tìm được bức thứ 2 trong hộp quà. Chữ xấu mong Baby thông cảm nha."
   },
   {
-    name: "Sô Cô La Đen 88%",
+    name: "Chocolate",
     img: "images/gift-chocolate.jpg",
-    note: "Một chút vị đắng dịu của sô cô la đen nguyên chất — vừa ngon vừa healthy cho những lúc cần thêm năng lượng."
+    note: "Nhâm nhi thanh Chocolate lúc làm việc tăng năng suất lắm đó Baby."
   },
   {
-    name: "Đôi Tất Ấm Mùa Đông",
+    name: "Tất & băng đô",
     img: "images/gift-socks.jpg",
-    note: "Mùa đông lạnh rồi, mang tất thật ấm để đi qua những ngày cuối năm thật êm ái nhé."
+    note: "Đôi tất ấm áp cho mùa đông dới băng đô để Baby gọn tóc lúc skincare."
   },
   {
-    name: "Mặt Nạ Caryophy",
+    name: "Đắp Mặt",
     img: "images/gift-mask.jpg",
-    note: "Một chút chăm sóc dịu nhẹ sau ngày dài — nhớ luôn yêu thương và chiều chuộng bản thân mình nha."
+    note: "Hông biết nhắn gì nữa, cái này mấy bạn nv tư vấn cho mình mua tặng bạn nữ =))))"
   }
 ];
 
@@ -592,7 +663,7 @@ let curGift = 0;
       <span class="pin"></span>
       <div class="polaroid-img"><img src="${g.img}" alt="${g.name}" loading="lazy"></div>
       <div class="polaroid-cap">${g.name}</div>
-      <span class="polaroid-tap">chạm để đọc lời nhắn ✨</span>`;
+      <span class="polaroid-tap"></span>`;
     el.onclick = () => openGiftModal(i);
     box.appendChild(el);
   });
@@ -611,9 +682,39 @@ function openGiftModal(i) {
 function stepGift(d) { openGiftModal(curGift + d); }
 function closeGiftModal() { $("gmodal").classList.remove("show"); }
 
+// 🔐 Mật khẩu mở lá thư
+let letterUnlocked = false;
+function clickEnvelope() {
+  if (letterUnlocked) { $("envelope").classList.add("open"); return; }
+  $("passErr").textContent = "";
+  $("passInput").value = "";
+  $("passModal").classList.add("show");
+  setTimeout(() => $("passInput").focus(), 100);
+}
+function closeEnvelope() { $("envelope").classList.remove("open"); }
+function openLetterModal() {
+  $("lmHead").textContent = $("letterHead").textContent;
+  $("lmText").textContent = $("letterText").textContent;
+  $("lmSign").textContent = $("letterSign").textContent;
+  $("letterModal").classList.add("show");
+}
+function closeLetterModal() { $("letterModal").classList.remove("show"); }
+function closePassModal() { $("passModal").classList.remove("show"); }
+function checkPass() {
+  const v = $("passInput").value.trim().toLowerCase();
+  if (v === "koreno" || v.includes("koreno")) {
+    letterUnlocked = true;
+    closePassModal();
+    $("envelope").classList.add("open");
+    $("letterHint").textContent = "";
+  } else {
+    $("passErr").textContent = "Chưa đúng rồi nè, thử nhớ lại xem nào 😋";
+    const b = $("pbox"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+  }
+}
+
 document.addEventListener("keydown", e => {
-  if (!$("gmodal").classList.contains("show")) return;
-  if (e.key === "Escape") closeGiftModal();
+  if (e.key === "Escape") { closeGiftModal(); closePassModal(); closeLetterModal(); }
 });
 
 // ❄️ Tuyết rơi
